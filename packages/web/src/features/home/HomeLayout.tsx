@@ -111,9 +111,10 @@ function LiveStatus() {
   const now = useNow(true);
   if (live.feedOpen === null) return null;
   const ago = live.device ? Math.max(0, Math.round((now - live.device.lastHeard) / 1000)) : null;
-  // heartbeat is every 30s, so >45s quiet means the pi's off or lost wifi
-  // never heard = idle grey, not an alarm; quiet or dropped = amber
-  const deviceTone = ago === null ? "idle" : ago < 45 ? "on" : "stale";
+  // heartbeat is every 30s. never heard = idle grey, not an alarm
+  // a missed beat or two = amber quiet, past 2 min it's off or out of wifi = red lost
+  const deviceTone = ago === null ? "idle" : ago < 45 ? "on" : ago < 120 ? "stale" : "lost";
+  const deviceWord = ago === null ? "" : ago < 45 ? "On" : ago < 120 ? "Quiet" : "Lost";
   return (
     <>
       <span className={styles.chip}>
@@ -124,7 +125,7 @@ function LiveStatus() {
       <span className={styles.chip}>
         <span className={[styles.dot, styles[deviceTone]].join(" ")} />
         <span className={styles.chipLabel}>{live.device ? live.device.id : "Device"}</span>
-        {live.device && ago !== null ? `${ago < 45 ? "On" : "Quiet"} · ${formatAgo(ago)} ago` : "Not heard yet"}
+        {live.device && ago !== null ? `${deviceWord} · ${formatAgo(ago)} ago` : "Not heard yet"}
       </span>
     </>
   );

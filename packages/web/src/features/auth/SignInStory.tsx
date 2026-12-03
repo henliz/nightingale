@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import responders from "../../assets/responders.png";
+import responders from "../../assets/responders.webp";
 import styles from "./SignInStory.module.css";
 
 /* ---------- moving fluted glass ---------- */

@@ -1,4 +1,5 @@
 import { HazardStrip } from "../../components/clinical/HazardStrip";
+import { hasHazard } from "../../components/clinical/hazard";
 import { Alert } from "../../components/ui/Alert/Alert";
 import { Button } from "../../components/ui/Button/Button";
 import { Card } from "../../components/ui/Card/Card";
@@ -86,9 +87,11 @@ export function CurrentCallCard({ role, incident, locked = false, onOpenRecord, 
       <h2 id="current-call-title" className={styles.title}>
         {call.headline}
       </h2>
+      {/* a real hazard can't be one line of meta text, medics defer to fire on "am i safe" */}
+      {hasHazard(call.hazards) && <HazardStrip hazards={call.hazards} />}
       {/* option A: one quiet meta line, line icons, scene safety leads in green */}
       <p className={styles.meta}>
-        <HazardStrip hazards={call.hazards} inline />
+        {!hasHazard(call.hazards) && <HazardStrip hazards={call.hazards} inline />}
         <span className={styles.metaItem}>
           <ClockGlyph />
           {call.firstContact ? `First contact ${call.firstContact}` : "No first contact yet"}

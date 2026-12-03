@@ -105,7 +105,7 @@ export function SignInPage() {
             </p>
           )}
 
-          <p className={styles.footnote}>Please don't use your personal phone for patient records.</p>
+          <p className={styles.footnote}>Department device. Personal phones are never used for patient records.</p>
           <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
         </form>
       </section>

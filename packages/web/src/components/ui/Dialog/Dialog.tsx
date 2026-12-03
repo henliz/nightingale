@@ -36,7 +36,7 @@ export function Dialog({ open, onClose, label, width, height, children }: Dialog
       className={styles.dialog}
       tabIndex={-1}
       // size via vars, not inline width/height, so tablets + phones can go full screen
-      style={{ "--dialog-w": `${width}px`, "--dialog-h": height ? `${height}px` : "auto" } as CSSProperties}
+      style={{ "--dialog-w": `${width}px`, "--dialog-h": height ? `${height}px` : "fit-content" } as CSSProperties}
       aria-label={label}
       onClose={onClose}
       onCancel={(e) => {

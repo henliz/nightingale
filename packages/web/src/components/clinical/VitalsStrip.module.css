@@ -89,19 +89,20 @@
   color: var(--color-line-strong);
 }
 
-/* one red system: out of range = red edge + red word, critical = red panel too */
+/* out of range = amber fill, critical = red fill, so a medic scanning the tiles catches them */
 .low,
 .high {
-  border-color: #efb8b8;
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning);
 }
 .low .flag,
 .high .flag {
-  color: var(--color-flag);
+  color: var(--color-warning);
 }
 
 .critical {
-  background: #fff7f7;
-  border-color: #efb8b8;
+  background: var(--color-flag-soft);
+  border-color: var(--color-flag);
 }
 .critical .flag,
 .critical .num,
