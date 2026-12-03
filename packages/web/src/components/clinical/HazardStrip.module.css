@@ -1,0 +1,36 @@
+/* a line icon and plain words; colour carries the meaning, no boxes or tiles */
+.safety {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 14px/20px var(--font-sans);
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* monochrome when clear; colour is saved for a real hazard */
+.safe {
+  color: var(--color-ink);
+}
+
+.danger {
+  color: var(--color-flag);
+}
+
+/* on its own row a hazard gets a red panel; inline it stays red text */
+.standalone.danger {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border: 1px solid #efb8b8;
+  border-radius: var(--radius-8);
+  background: #fff7f7;
+}
+
+.standalone.danger .icon {
+  margin-top: 2px;
+}

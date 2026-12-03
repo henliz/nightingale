@@ -1,0 +1,295 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  flex-shrink: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-12);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.headRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.title {
+  font: var(--text-heading);
+  letter-spacing: -0.015em;
+}
+
+.count {
+  font: 600 13px/18px var(--font-heading);
+  color: var(--color-label);
+}
+
+.subtitle {
+  font: var(--text-small);
+  color: var(--color-muted);
+}
+
+.progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-chip);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-tangerine), var(--brand-sunset));
+  border-radius: inherit;
+  transition: width 240ms ease-out;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.empty {
+  font: var(--text-body);
+  color: var(--color-muted);
+}
+
+/* the field being checked right now. a new card eases in from the right */
+.card {
+  position: relative;
+  animation: cardIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-8);
+  background: var(--color-canvas);
+}
+
+.cardUrgent {
+  border-color: var(--color-flag);
+  background: var(--color-flag-soft);
+}
+
+.cardSection {
+  font: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-label);
+}
+
+.cardLabel {
+  font: 600 16px/22px var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.cardValue {
+  font: var(--text-reading);
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-6);
+}
+
+/* long free text (a bystander's whole account) stays a short preview, edit shows the rest */
+.cardValue {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardValueEmpty {
+  color: var(--color-muted);
+}
+
+.flagNote {
+  font: var(--text-small);
+  color: var(--color-flag);
+}
+
+.heard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.heardTitle {
+  font: var(--text-caption);
+  color: var(--color-muted);
+}
+
+.heardLine {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: var(--text-body);
+}
+
+.heardMeta {
+  font: var(--text-caption);
+  color: var(--color-muted);
+}
+
+.reviewedNote {
+  font: var(--text-small);
+  color: var(--color-blue);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+}
+
+.actions > :first-child {
+  flex: 1;
+}
+
+/* the rest of the queue */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.listLabel {
+  font: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  margin-bottom: var(--space-6);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-8);
+  border-radius: var(--radius-6);
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--color-canvas);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.rowActive {
+  background: var(--color-label-soft);
+}
+
+.rowLabel {
+  font: var(--text-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowValue {
+  font: var(--text-small);
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.todo {
+  border: 1.5px solid var(--color-line-strong);
+}
+
+.urgent {
+  background: var(--color-flag);
+}
+
+.done {
+  background: var(--color-blue);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the beat after "looks right": card settles to confirmed, a stamp lands, buttons go quiet */
+.cardSettling {
+  border-color: var(--color-blue);
+  background: var(--color-blue-soft);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.cardSettling .actions {
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-blue);
+  color: var(--color-on-primary);
+  font: 600 12px/18px var(--font-sans);
+  animation: stampIn 220ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes stampIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the row that just moved into checked flashes once so the eye can follow it */
+.rowJust {
+  animation: rowFlash 900ms ease-out;
+}
+
+@keyframes rowFlash {
+  0% { background: var(--color-blue-soft); }
+  100% { background: transparent; }
+}
+
+.progressFill {
+  transition: width 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .stamp, .rowJust { animation: none; }
+  .progressFill { transition: none; }
+}
+
+@media (max-width: 1100px) {
+  .panel {
+    width: 100%;
+    max-height: 420px;
+  }
+}

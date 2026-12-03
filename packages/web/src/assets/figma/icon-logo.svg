@@ -1,5 +1,7 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="29.1562" height="29.1562" viewBox="0 0 29.1562 29.1562" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Icon / logo">
-<path id="Vector" d="M17.0078 9.71875L24.2969 19.4375H17.0078H7.28906V9.71875L17.0078 19.4375V9.71875Z" fill="#3448B5" stroke-width="1.94375" stroke-linecap="round" stroke-linejoin="round" stroke="#3448B5"/>
-</g>
+<svg width="425" height="268" viewBox="164 26 425 268" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- dove-N: two tangerine wings (one shape, turned 180deg) around a viridian body with a beak, tail and eye -->
+<path d="M272 238A52 52 0 1 1 183.2 201.2L254 130.4Q272 112.4 272 138Z" fill="#F06A45"/>
+<path d="M377 30A52 52 0 0 1 429 82L429 192C429 214 446 222 468 224Q476 225 470 231L413.8 274.8A52 52 0 0 1 325 238L325 128C325 108 312 102 288 99Q279 98 286 91L340.2 45.2A52 52 0 0 1 377 30Z" fill="#3D5889"/>
+<path transform="rotate(180 377 160)" d="M272 238A52 52 0 1 1 183.2 201.2L254 130.4Q272 112.4 272 138Z" fill="#F06A45"/>
+<circle cx="390" cy="72" r="8" fill="#FFFFFF"/>
 </svg>

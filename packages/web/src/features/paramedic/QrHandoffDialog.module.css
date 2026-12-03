@@ -15,6 +15,7 @@
 
 .title {
   font: var(--text-heading);
+  letter-spacing: -0.015em;
 }
 
 .chips {
@@ -67,8 +68,8 @@
 .pill {
   padding: 6px 12px;
   border-radius: var(--radius-6);
-  background: #e6f7ea;
-  color: #1f7a3a;
+  background: var(--color-success-soft);
+  color: var(--color-success);
   font: var(--text-label);
 }
 
@@ -83,4 +84,37 @@
   gap: var(--space-12);
   padding: var(--space-16) var(--space-24) var(--space-24);
   border-top: 1px solid var(--color-line);
+}
+
+.facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 420px;
+  text-align: left;
+}
+
+.facts li {
+  position: relative;
+  padding-left: 18px;
+  font: var(--text-small);
+  color: var(--color-muted);
+}
+
+.facts li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-label);
+}
+
+.facts b {
+  color: var(--color-ink);
+  font-weight: 600;
 }
