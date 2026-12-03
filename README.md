@@ -4,8 +4,9 @@ a shared record that follows the patient. what a firefighter captures on scene g
 to the paramedics, then to the hospital, instead of getting lost along the way.
 
 capstone prototype (GBDA 402, "lost in handoff"). **scripted drills and made-up patients
-only. never put real patient info into this.** there's no login protection yet, so that's
-the rule, not a suggestion.
+only. never put real patient info into this.** cindy's MVP security work is in (scoped api
+keys, audit logging, upload limits, device https + per-device tokens), but it is still not
+approved for real patient data or a claim of PHIPA/MFIPPA compliance.
 
 never coded before? you're in the right place. start with **step 1** below, you don't need
 to understand any of the code to look at the calls we've recorded.
@@ -238,9 +239,10 @@ pipeline (gemini or openai), the device's two-button capture, both dashboards, l
 transcription. not done: real logins, retention, a watchdog on the device.
 ARCHITECTURE.md section 12 has the build order.
 
-the `branding` branch also has cindy's MVP security work (scoped api keys, upload limits,
-device https + per-device tokens), written up in `SECURITY-DEMO.md`, `THREAT-MODEL.md` and
-`PRIVACY-SECURITY-READINESS.md` on that branch. still not approved for real patient data.
+cindy's MVP security work (scoped api keys, upload limits, device https + per-device tokens)
+is written up in [SECURITY-DEMO.md](./SECURITY-DEMO.md), [THREAT-MODEL.md](./THREAT-MODEL.md)
+and [PRIVACY-SECURITY-READINESS.md](./PRIVACY-SECURITY-READINESS.md). still not approved for
+real patient data.
 
 ### layout
 
